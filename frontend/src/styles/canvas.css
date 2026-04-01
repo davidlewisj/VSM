@@ -1,0 +1,137 @@
+.canvas-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #ffffff;
+}
+
+.canvas-header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-left button {
+  padding: 8px 12px;
+}
+
+.header-left h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 20px;
+}
+
+.header-right {
+  display: flex;
+  gap: 8px;
+}
+
+.canvas-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.canvas-sidebar {
+  width: 200px;
+  border-right: 1px solid #e5e7eb;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f9fafb;
+}
+
+.canvas-sidebar h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.tool-group {
+  margin-bottom: 24px;
+}
+
+.tool-group h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 600;
+  margin: 12px 0 8px 0;
+}
+
+.tool-button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 6px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tool-button:hover {
+  background: #e0e7ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.canvas-main {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.konva-stage {
+  border: 1px solid #e5e7eb;
+  background: white;
+}
+
+.canvas-panel {
+  width: 250px;
+  border-left: 1px solid #e5e7eb;
+  padding: 16px;
+  overflow-y: auto;
+  background: #f9fafb;
+}
+
+.canvas-panel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+.canvas-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.canvas-panel input {
+  width: 100%;
+}
+
+.canvas-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #6b7280;
+}
