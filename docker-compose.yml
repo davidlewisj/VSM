@@ -45,7 +45,7 @@ services:
       VITE_API_URL: http://localhost:5000/api
     volumes:
       - ./frontend/src:/app/src
-    command: npm run dev
+    command: npm run dev -- --host 0.0.0.0
 
 volumes:
   postgres_data:

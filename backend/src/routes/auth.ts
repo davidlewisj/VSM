@@ -5,6 +5,8 @@ import { createUser, getUserByEmail, verifyPassword, getUserPasswordHash } from 
 import { AuthRequest } from '../middleware/auth.js';
 
 const router = express.Router();
+const jwtSecret = process.env.JWT_SECRET || 'secret';
+const jwtExpiresIn = (process.env.JWT_EXPIRES_IN || '7d') as jwt.SignOptions['expiresIn'];
 
 // Register
 router.post(
@@ -31,8 +33,8 @@ router.post(
       const user = await createUser(email, name, password, 'editor');
       const token = jwt.sign(
         { id: user.id, email: user.email, role: user.role },
-        process.env.JWT_SECRET || 'secret',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+        jwtSecret,
+        { expiresIn: jwtExpiresIn }
       );
 
       res.status(201).json({ user, token });
@@ -76,8 +78,8 @@ router.post(
 
       const token = jwt.sign(
         { id: user.id, email: user.email, role: user.role },
-        process.env.JWT_SECRET || 'secret',
-        { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
+        jwtSecret,
+        { expiresIn: jwtExpiresIn }
       );
 
       res.json({ user, token });

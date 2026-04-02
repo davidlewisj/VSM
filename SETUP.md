@@ -4,6 +4,14 @@
 
 The easiest way to get started is using Docker Compose:
 
+### One command (recommended)
+
+```bash
+./scripts/preview.sh
+```
+
+This starts all services, creates database tables, and seeds demo data.
+
 ```bash
 # Start all services (PostgreSQL, Backend, Frontend)
 docker-compose up

@@ -18,6 +18,14 @@ This application enables teams to:
 docker-compose up
 ```
 
+### One-Command Preview
+
+```bash
+./scripts/preview.sh
+```
+
+This starts all services, sets up the database schema, and seeds demo data.
+
 Then initialize the database in a new terminal:
 
 ```bash

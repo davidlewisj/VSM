@@ -9,12 +9,14 @@ export const LoginPage = () => {
   const [error, setError] = useState('');
   const [isLogin, setIsLogin] = useState(true);
   const [name, setName] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
   const { login, register } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setIsSubmitting(true);
 
     try {
       if (isLogin) {
@@ -25,6 +27,8 @@ export const LoginPage = () => {
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.response?.data?.error || 'An error occurred');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -32,7 +36,7 @@ export const LoginPage = () => {
     <div className="auth-container">
       <div className="auth-card">
         <h1>Value Stream Mapping</h1>
-        <h2>{isLogin ? 'Login' : 'Register'}</h2>
+        <h2>{isLogin ? 'Sign in to continue' : 'Create your account'}</h2>
         
         {error && <div className="error-message">{error}</div>}
         
@@ -72,10 +76,25 @@ export const LoginPage = () => {
             />
           </div>
           
-          <button type="submit" className="btn-primary">
-            {isLogin ? 'Login' : 'Register'}
+          <button type="submit" className="btn-primary" disabled={isSubmitting}>
+            {isSubmitting ? 'Please wait...' : isLogin ? 'Login' : 'Register'}
           </button>
         </form>
+
+        {isLogin && (
+          <button
+            type="button"
+            className="btn-secondary demo-button"
+            onClick={() => {
+              setEmail('demo@example.com');
+              setPassword('password123');
+              setError('');
+            }}
+            disabled={isSubmitting}
+          >
+            Use Demo Credentials
+          </button>
+        )}
         
         <p className="toggle-auth">
           {isLogin ? "Don't have an account?" : 'Already have an account?'} {' '}
@@ -84,8 +103,10 @@ export const LoginPage = () => {
             onClick={() => {
               setIsLogin(!isLogin);
               setError('');
+              setIsSubmitting(false);
             }}
             className="link-button"
+            disabled={isSubmitting}
           >
             {isLogin ? 'Register' : 'Login'}
           </button>

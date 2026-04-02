@@ -106,7 +106,7 @@ export const deleteValueStream = async (id: number, userId: number): Promise<boo
     'DELETE FROM value_streams WHERE id = $1 AND owner_user_id = $2',
     [id, userId]
   );
-  return result.rowCount > 0;
+  return (result.rowCount ?? 0) > 0;
 };
 
 export const duplicateValueStream = async (

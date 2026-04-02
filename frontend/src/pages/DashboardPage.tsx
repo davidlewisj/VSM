@@ -11,6 +11,11 @@ export const DashboardPage = () => {
   const [streams, setStreams] = useState<ValueStream[]>([]);
   const [loading, setLoading] = useState(true);
   const [showNewForm, setShowNewForm] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [streamToDelete, setStreamToDelete] = useState<ValueStream | null>(null);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -24,10 +29,12 @@ export const DashboardPage = () => {
   const loadStreams = async () => {
     try {
       setLoading(true);
+      setError('');
       const data = await valueStreamService.getAll();
       setStreams(data);
     } catch (err) {
       console.error('Failed to load streams:', err);
+      setError('Could not load your streams. Refresh and try again.');
     } finally {
       setLoading(false);
     }
@@ -36,6 +43,8 @@ export const DashboardPage = () => {
   const handleCreateStream = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      setIsCreating(true);
+      setError('');
       const newStream = await valueStreamService.create(
         formData.name,
         formData.description,
@@ -44,18 +53,29 @@ export const DashboardPage = () => {
       setStreams([newStream, ...streams]);
       setFormData({ name: '', description: '', department: '' });
       setShowNewForm(false);
+      setNotice('New stream created.');
     } catch (err) {
       console.error('Failed to create stream:', err);
+      setError('Could not create stream. Check your input and try again.');
+    } finally {
+      setIsCreating(false);
     }
   };
 
-  const handleDeleteStream = async (id: number) => {
-    if (!confirm('Are you sure you want to delete this stream?')) return;
+  const handleDeleteStream = async () => {
+    if (!streamToDelete) return;
     try {
-      await valueStreamService.delete(id);
-      setStreams(streams.filter((s) => s.id !== id));
+      setDeletingId(streamToDelete.id);
+      setError('');
+      await valueStreamService.delete(streamToDelete.id);
+      setStreams(streams.filter((s) => s.id !== streamToDelete.id));
+      setStreamToDelete(null);
+      setNotice('Stream deleted.');
     } catch (err) {
       console.error('Failed to delete stream:', err);
+      setError('Could not delete stream right now.');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -90,6 +110,9 @@ export const DashboardPage = () => {
             {showNewForm ? 'Cancel' : 'New Stream'}
           </button>
         </div>
+
+        {error && <div className="error-message">{error}</div>}
+        {notice && <div className="notice-message">{notice}</div>}
 
         {showNewForm && (
           <form onSubmit={handleCreateStream} className="new-stream-form">
@@ -133,8 +156,8 @@ export const DashboardPage = () => {
               />
             </div>
 
-            <button type="submit" className="btn-primary">
-              Create Stream
+            <button type="submit" className="btn-primary" disabled={isCreating}>
+              {isCreating ? 'Creating...' : 'Create Stream'}
             </button>
           </form>
         )}
@@ -156,14 +179,16 @@ export const DashboardPage = () => {
                   <button
                     onClick={() => handleOpenStream(stream.id)}
                     className="btn-primary"
+                    disabled={deletingId === stream.id}
                   >
                     Open
                   </button>
                   <button
-                    onClick={() => handleDeleteStream(stream.id)}
+                    onClick={() => setStreamToDelete(stream)}
                     className="btn-danger"
+                    disabled={deletingId === stream.id}
                   >
-                    Delete
+                    {deletingId === stream.id ? 'Deleting...' : 'Delete'}
                   </button>
                 </div>
               </div>
@@ -171,6 +196,25 @@ export const DashboardPage = () => {
           </div>
         )}
       </div>
+
+      {streamToDelete && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal-card">
+            <h3>Delete stream?</h3>
+            <p>
+              This will permanently delete <strong>{streamToDelete.name}</strong>.
+            </p>
+            <div className="modal-actions">
+              <button className="btn-secondary" onClick={() => setStreamToDelete(null)}>
+                Cancel
+              </button>
+              <button className="btn-danger" onClick={handleDeleteStream} disabled={deletingId !== null}>
+                Confirm delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
